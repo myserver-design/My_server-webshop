@@ -2,427 +2,528 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07100b">
-<title>My_server | Minecraft</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Server | Minecraft</title>
 
-<style>
-:root {
-  --bg:#070d09;
-  --panel:#101b13;
-  --green:#39f078;
-  --text:#f1fff4;
-  --muted:#a1b5a6;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
-header {
-  background:#09130c;
-  border-bottom:1px solid #1d3925;
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-nav {
-  max-width:1100px;
-  margin:auto;
-  padding:18px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-}
-.logo {font-size:23px;font-weight:900}
-.logo span {color:var(--green)}
-.links {display:flex;gap:8px;flex-wrap:wrap}
-button {cursor:pointer;font-weight:bold}
-.links button {
-  background:transparent;
-  border:0;
-  color:var(--muted);
-  padding:10px;
-}
-.links button:hover,.links button.active {color:var(--green)}
-.menu {display:none}
-.hero {
-  text-align:center;
-  padding:100px 20px 75px;
-  background:radial-gradient(ellipse at center top,#19452a,transparent 65%);
-}
-.tag {
-  color:var(--green);
-  letter-spacing:3px;
-  font-size:12px;
-  font-weight:bold;
-}
-h1 {
-  font-size:clamp(48px,9vw,85px);
-  margin:25px 0;
-  line-height:1;
-}
-h1 span {color:var(--green)}
-.hero p {
-  color:var(--muted);
-  max-width:600px;
-  margin:0 auto;
-  line-height:1.7;
-}
-.actions {
-  display:flex;
-  justify-content:center;
-  gap:12px;
-  margin-top:30px;
-  flex-wrap:wrap;
-}
-.btn {
-  display:inline-block;
-  padding:14px 20px;
-  border-radius:9px;
-  border:1px solid #31543a;
-  background:var(--panel);
-  color:white;
-  text-decoration:none;
-}
-.btn.green {
-  background:var(--green);
-  color:#07100b;
-  border:0;
-}
-.btn:hover {filter:brightness(1.15)}
-.container {
-  max-width:1100px;
-  margin:auto;
-  padding:30px 20px 70px;
-}
-.stats,.grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-  margin-bottom:45px;
-}
-.card {
-  background:var(--panel);
-  border:1px solid #24402b;
-  border-radius:14px;
-  padding:23px;
-}
-.card h3 {margin-top:0}
-.card p {color:var(--muted);line-height:1.6}
-.stat {text-align:center}
-.stat small {
-  color:var(--muted);
-  display:block;
-  margin-bottom:12px;
-}
-.stat strong {font-size:21px;color:var(--green)}
-.page {display:none}
-.page.active {display:block}
-.heading {text-align:center;margin:15px 0 30px}
-.heading h2 {font-size:34px}
-.heading p {color:var(--muted)}
-.vote-list,.shop-list {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:15px;
-}
-.notice {
-  padding:15px;
-  border:1px solid #65552c;
-  background:#211d10;
-  border-radius:10px;
-  color:#f4dda1;
-  line-height:1.6;
-  margin-bottom:20px;
-}
-.reward {
-  color:var(--green);
-  font-size:26px;
-  font-weight:bold;
-}
-table {
-  width:100%;
-  border-collapse:collapse;
-  background:var(--panel);
-  border-radius:12px;
-  overflow:hidden;
-}
-td,th {
-  padding:16px;
-  text-align:left;
-  border-bottom:1px solid #25392a;
-}
-th {color:var(--green)}
-footer {
-  border-top:1px solid #24402b;
-  padding:25px;
-  text-align:center;
-  color:var(--muted);
-}
-@media(max-width:700px) {
-  nav {flex-wrap:wrap}
-  .menu {display:block}
-  .links {
-    display:none;
-    width:100%;
-    flex-direction:column;
-  }
-  .links.open {display:flex}
-  .links button {text-align:left}
-  .stats,.grid,.vote-list,.shop-list {grid-template-columns:1fr}
-  .hero {padding:70px 15px}
-}
-</style>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #080d0a;
+      color: white;
+    }
+
+    header {
+      background: #101a13;
+      border-bottom: 2px solid #39ff14;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      color: #39ff14;
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #b7c9bb;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 15px;
+      background: #0d140f;
+    }
+
+    nav button {
+      background: #18251b;
+      color: white;
+      border: 1px solid #39ff14;
+      padding: 11px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    nav button:hover,
+    nav button.active {
+      background: #39ff14;
+      color: black;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 25px 18px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 55px 20px;
+      background: linear-gradient(135deg, #102417, #0b110d);
+      border: 1px solid #285c32;
+      border-radius: 15px;
+      margin-bottom: 25px;
+    }
+
+    .hero h2 {
+      color: #39ff14;
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: #c4d2c7;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .ip {
+      display: inline-block;
+      background: #050805;
+      border: 1px solid #39ff14;
+      padding: 13px 20px;
+      border-radius: 8px;
+      font-size: 19px;
+      margin: 8px;
+    }
+
+    .green-button {
+      display: inline-block;
+      background: #39ff14;
+      color: black;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      margin: 8px;
+    }
+
+    .green-button:hover {
+      background: #24d900;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: #111b14;
+      border: 1px solid #285c32;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      color: #39ff14;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #c4d2c7;
+      line-height: 1.6;
+    }
+
+    h2.section-title {
+      color: #39ff14;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .status-online {
+      color: #39ff14;
+      font-weight: bold;
+    }
+
+    .status-offline {
+      color: #ff5555;
+      font-weight: bold;
+    }
+
+    .vote-reward {
+      color: #39ff14;
+      font-size: 25px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    .placeholder {
+      color: #9eada1;
+      font-style: italic;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      margin-top: 30px;
+      background: #101a13;
+      border-top: 1px solid #285c32;
+      color: #9eada1;
+    }
+
+    a {
+      color: #39ff14;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 26px;
+      }
+
+      .hero h2 {
+        font-size: 28px;
+      }
+
+      nav button {
+        padding: 10px 12px;
+        font-size: 14px;
+      }
+
+      .ip {
+        font-size: 16px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
-<nav>
-  <div class="logo">MY<span>_</span>SERVER</div>
-  <button class="btn menu"
-    onclick="document.querySelector('.links').classList.toggle('open')">
-    ☰ Menu
-  </button>
-  <div class="links">
-    <button class="active" onclick="page('home',this)">Home</button>
-    <button onclick="page('vote',this)">Stemmen</button>
-    <button onclick="page('leaderboard',this)">Leaderboard</button>
-    <button onclick="page('shop',this)">Webshop</button>
-    <button onclick="page('rules',this)">Regels</button>
-    <button onclick="page('status',this)">Status</button>
-  </div>
-</nav>
+  <h1>🌿 MY SERVER</h1>
+  <p>Jouw Minecraft avontuur begint hier!</p>
 </header>
 
-<main class="container">
+<nav>
+  <button class="active" onclick="showPage('home', this)">Home</button>
+  <button onclick="showPage('vote', this)">Stemmen</button>
+  <button onclick="showPage('leaderboard', this)">Leaderboard</button>
+  <button onclick="showPage('shop', this)">Webshop</button>
+  <button onclick="showPage('rules', this)">Regels</button>
+  <button onclick="showPage('status', this)">Serverstatus</button>
+</nav>
 
-<section id="home" class="page active">
-  <div class="hero">
-    <div class="tag">WELCOME TO MY_SERVER</div>
-    <h1>PLAY.<br><span>VOTE.</span> WIN.</h1>
-    <p>
-      Welkom bij My_server! Ontdek onze Minecraft-server,
-      speel met vrienden en word onderdeel van onze community.
-    </p>
-    <div class="actions">
-      <button class="btn green" onclick="page('vote')">🗳 Stem op ons</button>
-      <button class="btn" onclick="copyIP()">📋 Kopieer IP</button>
+<main>
+
+  <!-- HOME -->
+  <section id="home" class="page active">
+
+    <div class="hero">
+      <h2>Welkom op My Server!</h2>
+      <p>
+        Kom spelen, bouw je eigen wereld, verdien geld
+        en beleef avonturen met andere spelers!
+      </p>
+
+      <div class="ip" id="serverIP">joinnu.falix.pro</div>
+      <br>
+
+      <button class="green-button" onclick="copyIP()">
+        📋 Kopieer server-IP
+      </button>
+
+      <p id="copyMessage"></p>
     </div>
-  </div>
 
-  async function loadStatus() {
-  const status = document.getElementById("statusText");
-  const players = document.getElementById("playerCount");
-  const version = document.getElementById("serverVersion");
-  const home = document.getElementById("homeStatus");
+    <div class="stats">
+      <div class="card">
+        <h3>🟢 Serverstatus</h3>
+        <p id="homeStatus">Laden...</p>
+      </div>
 
-  try {
-    const response = await fetch(
-      "https://api.mcsrvstat.us/3/" + SERVER_IP
-    );
+      <div class="card">
+        <h3>👥 Spelers</h3>
+        <p id="homePlayers">Laden...</p>
+      </div>
 
-    if (!response.ok) throw new Error("API fout");
-
-    const data = await response.json();
-
-    if (data.online) {
-      status.textContent = "🟢 Online";
-      players.textContent =
-        "Spelers: " + data.players.online + "/" + data.players.max;
-      version.textContent =
-        "Versie: " + (data.version || "Onbekend");
-      home.textContent = "🟢 Online";
-    } else {
-      status.textContent = "🔴 Offline";
-      players.textContent = "Spelers: 0";
-      version.textContent = "Versie: onbekend";
-      home.textContent = "🔴 Offline";
-    }
-  } catch (error) {
-    status.textContent = "Status tijdelijk niet beschikbaar";
-    players.textContent = "Spelers: onbekend";
-    version.textContent = "Versie: onbekend";
-    home.textContent = "Onbekend";
-  }
-}
-
-loadStatus();
-setInterval(loadStatus, 60000);
-
-  <div class="stats">
-    <div class="card stat">
-      <small>SERVERSTATUS</small>
-      <strong id="homeStatus">Laden...</strong>
+      <div class="card">
+        <h3>🎮 Versie</h3>
+        <p id="homeVersion">Laden...</p>
+      </div>
     </div>
-    <div class="card stat">
-      <small>MINECRAFT-VERSIE</small>
-      <strong>1.21.11</strong>
-    </div>
-    <div class="card stat">
-      <small>SOFTWARE</small>
-      <strong>Paper</strong>
-    </div>
-  </div>
 
-  <div class="heading">
-    <h2>Welkom bij <span style="color:var(--green)">My_server</span></h2>
-    <p>Speel, bouw en beleef avonturen!</p>
-  </div>
-
-  <div class="grid">
     <div class="card">
-      <h3>🗳️ Stemmen</h3>
-      <p>Steun de server en verdien €1.000 in-game geld per stem.</p>
+      <h3>⭐ Stem op onze server!</h3>
+      <p>
+        Stem op My Server en ontvang €1.000 in-game geld
+        als beloning!
+      </p>
+      <button class="green-button" onclick="showPage('vote')">
+        Stem nu
+      </button>
     </div>
-    <div class="card">
-      <h3>🏆 Leaderboard</h3>
-      <p>Bekijk wie de meeste stemmen heeft verzameld.</p>
-    </div>
-    <div class="card">
-      <h3>🛒 Webshop</h3>
-      <p>Ontdek de producten van My_server.</p>
-    </div>
-  </div>
-</section>
 
-<section id="vote" class="page">
-  <div class="heading">
-    <h2>🗳 Stem op <span style="color:var(--green)">My_server</span></h2>
-    <p>Help onze server groeien!</p>
-  </div>
+  </section>
 
-  <div class="notice">
-    Stem één keer per dag op My_server en ontvang
-    <strong>€1.000 in-game geld</strong> als beloning.
-    Vul op de stemwebsite je Minecraft-naam in.
-  </div>
 
-  <div class="vote-list">
+  <!-- STEMMEN -->
+  <section id="vote" class="page">
+    <h2 class="section-title">🗳️ Stemmen</h2>
+
     <div class="card">
-      <h3>🌐 FalixNodes</h3>
-      <p>Stem op onze server via FalixNodes.</p>
-      <p class="reward">€1.000 per stem</p>
-      <a class="btn green"
+      <h3>Help onze server groeien!</h3>
+      <p>
+        Vind je onze server leuk? Breng dan een stem uit!
+        Zo help je andere spelers onze server te ontdekken.
+      </p>
+
+      <div class="vote-reward">
+        💰 €1.000 in-game geld per stem
+      </div>
+
+      <a
+        class="green-button"
         href="https://falixnodes.net/minecraft-servers/my-server"
         target="_blank"
-        rel="noopener noreferrer">
-        🗳 Stem nu ↗
+        rel="noopener noreferrer"
+      >
+        Stem op My Server
       </a>
-    </div>
-  </div>
-</section>
 
-<section id="leaderboard" class="page">
-  <div class="heading">
-    <h2>🏆 Leaderboard</h2>
-    <p>De beste stemmers van My_server.</p>
-  </div>
-  <div class="notice">Voorbeeldgegevens. De echte stemmen worden later gekoppeld.</div>
-  <table>
-    <tr><th>Plaats</th><th>Speler</th><th>Stemmen</th></tr>
-    <tr><td>🥇</td><td>Nog geen speler</td><td>0</td></tr>
-    <tr><td>🥈</td><td>Nog geen speler</td><td>0</td></tr>
-    <tr><td>🥉</td><td>Nog geen speler</td><td>0</td></tr>
-  </table>
-</section>
+      <p style="margin-top: 15px;">
+        Vergeet niet je Minecraft-naam correct in te vullen
+        als de stemwebsite daarom vraagt.
+      </p>
+    </div>
+  </section>
 
-<section id="shop" class="page">
-  <div class="heading">
-    <h2>🛒 Webshop</h2>
-    <p>Ontdek onze serverproducten.</p>
-  </div>
-  <div class="notice">
-    De webshop is nog niet aangesloten op betalingen.
-  </div>
-  <div class="shop-list">
-    <div class="card">
-      <h3>⭐ VIP Rank</h3>
-      <p>Speciale mogelijkheden.</p>
-      <strong style="color:var(--green)">Binnenkort</strong>
-    </div>
-    <div class="card">
-      <h3>💎 Extra items</h3>
-      <p>Leuke extra's voor spelers.</p>
-      <strong style="color:var(--green)">Binnenkort</strong>
-    </div>
-  </div>
-</section>
 
-<section id="rules" class="page">
-  <div class="heading">
-    <h2>📜 Serverregels</h2>
-    <p>Zo houden we het gezellig.</p>
-  </div>
-  <div class="grid">
-    <div class="card">
-      <h3>01. Respect</h3>
-      <p>Behandel iedereen vriendelijk.</p>
-    </div>
-    <div class="card">
-      <h3>02. Eerlijk spelen</h3>
-      <p>Geen cheats of hacks.</p>
-    </div>
-    <div class="card">
-      <h3>03. Geen spam</h3>
-      <p>Houd de chat netjes.</p>
-    </div>
-  </div>
-</section>
+  <!-- LEADERBOARD -->
+  <section id="leaderboard" class="page">
+    <h2 class="section-title">🏆 Leaderboard</h2>
 
-<section id="status" class="page">
-  <div class="heading">
-    <h2>🟢 Serverstatus</h2>
-    <p>De actuele status van My_server.</p>
-  </div>
-  <div class="card" style="text-align:center">
-    <h3 id="statusText">Status wordt opgehaald...</h3>
-    <p id="playerCount">Spelers: laden...</p>
-    <p id="serverVersion">Versie: laden...</p>
-    <button class="btn green" onclick="copyIP()">Kopieer server-IP</button>
-    <button class="btn" onclick="loadStatus()">Vernieuwen</button>
-  </div>
-</section>
+    <div class="card">
+      <h3>Top spelers</h3>
+      <p class="placeholder">
+        Het leaderboard wordt later gekoppeld aan de server.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>💰 Rijkste spelers</h3>
+      <p class="placeholder">
+        De actuele geldstanden verschijnen hier zodra de koppeling
+        met de server is gemaakt.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- WEBSHOP -->
+  <section id="shop" class="page">
+    <h2 class="section-title">🛒 Webshop</h2>
+
+    <div class="card">
+      <h3>Welkom in de webshop!</h3>
+      <p>
+        Hier kun je later speciale items en extra's voor
+        My Server bekijken.
+      </p>
+      <p class="placeholder">
+        De webshop is nog niet gekoppeld aan betalingen of de server.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- REGELS -->
+  <section id="rules" class="page">
+    <h2 class="section-title">📜 Serverregels</h2>
+
+    <div class="card">
+      <h3>1. Respect</h3>
+      <p>Behandel andere spelers met respect.</p>
+    </div>
+
+    <div class="card">
+      <h3>2. Geen cheats</h3>
+      <p>Gebruik geen hacks, cheats of oneerlijke hulpmiddelen.</p>
+    </div>
+
+    <div class="card">
+      <h3>3. Geen griefing</h3>
+      <p>Verniel of steel niet zomaar spullen van andere spelers.</p>
+    </div>
+
+    <div class="card">
+      <h3>4. Geen spam</h3>
+      <p>Spam de chat niet en houd het gezellig.</p>
+    </div>
+
+    <div class="card">
+      <h3>5. Luister naar staff</h3>
+      <p>Volg de aanwijzingen van moderators en beheerders.</p>
+    </div>
+  </section>
+
+
+  <!-- SERVERSTATUS -->
+  <section id="status" class="page">
+    <h2 class="section-title">📡 Serverstatus</h2>
+
+    <div class="card">
+      <h3>My Server</h3>
+      <p id="statusText">Status wordt geladen...</p>
+      <br>
+      <p id="playerCount">Spelers: laden...</p>
+      <br>
+      <p id="serverVersion">Versie: laden...</p>
+      <br>
+      <p>IP: joinnu.falix.pro</p>
+      <br>
+      <button class="green-button" onclick="loadStatus()">
+        🔄 Vernieuw status
+      </button>
+    </div>
+  </section>
+
 </main>
 
 <footer>
-  © <span id="year"></span> My_server | Minecraft Community
+  <p>© 2026 My Server | Alle rechten voorbehouden</p>
 </footer>
 
+
+<!-- JAVASCRIPT: ALLE FUNCTIES STAAN HIERONDER -->
 <script>
-const SERVER_IP = "joinnu.falix.pro";
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+  // Servergegevens
+  const SERVER_IP = "joinnu.falix.pro";
 
-function page(id,button) {
-  document.querySelectorAll(".page").forEach(section => {
-    section.classList.remove("active");
-  });
-  document.getElementById(id).classList.add("active");
 
-  document.querySelectorAll(".links button").forEach(btn => {
-    btn.classList.remove("active");
-  });
-  if(button) button.classList.add("active");
+  // Wisselen tussen pagina's
+  function showPage(pageId, button) {
+    document.querySelectorAll(".page").forEach(page => {
+      page.classList.remove("active");
+    });
 
-  document.querySelector(".links").classList.remove("open");
-  window.scrollTo({top:0,behavior:"smooth"});
-}
+    document.getElementById(pageId).classList.add("active");
 
-async function copyIP() {
-  try {
-    await navigator.clipboard.writeText(SERVER_IP);
-    alert("Server-IP gekopieerd: " + SERVER_IP);
-  } catch {
-    alert("Server-IP: " + SERVER_IP);
+    document.querySelectorAll("nav button").forEach(btn => {
+      btn.classList.remove("active");
+    });
+
+    if (button) {
+      button.classList.add("active");
+    }
   }
-}
+
+
+  // Server-IP kopiëren
+  async function copyIP() {
+    try {
+      await navigator.clipboard.writeText(SERVER_IP);
+      document.getElementById("copyMessage").textContent =
+        "✅ Server-IP gekopieerd!";
+    } catch (error) {
+      document.getElementById("copyMessage").textContent =
+        "Kopiëren lukt niet. IP: " + SERVER_IP;
+    }
+  }
+
+
+  // Live serverstatus ophalen
+  async function loadStatus() {
+    const status = document.getElementById("statusText");
+    const players = document.getElementById("playerCount");
+    const version = document.getElementById("serverVersion");
+
+    const home = document.getElementById("homeStatus");
+    const homePlayers = document.getElementById("homePlayers");
+    const homeVersion = document.getElementById("homeVersion");
+
+    try {
+      const response = await fetch(
+        "https://api.mcsrvstat.us/3/" + SERVER_IP
+      );
+
+      if (!response.ok) {
+        throw new Error("API fout");
+      }
+
+      const data = await response.json();
+
+      if (data.online) {
+        const onlinePlayers = data.players?.online ?? 0;
+        const maxPlayers = data.players?.max ?? "?";
+        const serverVersion = data.version || "Onbekend";
+
+        status.textContent = "🟢 Online";
+        status.className = "status-online";
+
+        players.textContent =
+          "Spelers: " + onlinePlayers + "/" + maxPlayers;
+
+        version.textContent =
+          "Versie: " + serverVersion;
+
+        home.textContent = "🟢 Online";
+        home.className = "status-online";
+
+        homePlayers.textContent =
+          onlinePlayers + "/" + maxPlayers + " spelers";
+
+        homeVersion.textContent = serverVersion;
+
+      } else {
+        status.textContent = "🔴 Offline";
+        status.className = "status-offline";
+
+        players.textContent = "Spelers: 0";
+        version.textContent = "Versie: onbekend";
+
+        home.textContent = "🔴 Offline";
+        home.className = "status-offline";
+
+        homePlayers.textContent = "0 spelers";
+        homeVersion.textContent = "Onbekend";
+      }
+
+    } catch (error) {
+      status.textContent = "Status tijdelijk niet beschikbaar";
+      status.className = "";
+
+      players.textContent = "Spelers: onbekend";
+      version.textContent = "Versie: onbekend";
+
+      home.textContent = "Onbekend";
+      home.className = "";
+
+      homePlayers.textContent = "Onbekend";
+      homeVersion.textContent = "Onbekend";
+    }
+  }
+
+
+  // Meteen bij het openen ophalen
+  loadStatus();
+
+  // Daarna elke 60 seconden vernieuwen
+  setInterval(loadStatus, 60000);
+
 </script>
 
 </body>
