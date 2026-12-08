@@ -38,34 +38,22 @@ nav {
   align-items:center;
   gap:15px;
 }
-.logo {
-  font-size:23px;
-  font-weight:900;
-}
+.logo {font-size:23px;font-weight:900}
 .logo span {color:var(--green)}
-.links {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-button {
-  cursor:pointer;
-  font-weight:bold;
-}
+.links {display:flex;gap:8px;flex-wrap:wrap}
+button {cursor:pointer;font-weight:bold}
 .links button {
   background:transparent;
   border:0;
   color:var(--muted);
   padding:10px;
 }
-.links button:hover,
-.links button.active {color:var(--green)}
+.links button:hover,.links button.active {color:var(--green)}
 .menu {display:none}
 .hero {
   text-align:center;
   padding:100px 20px 75px;
-  background:
-    radial-gradient(ellipse at center top,#19452a,transparent 65%);
+  background:radial-gradient(ellipse at center top,#19452a,transparent 65%);
 }
 .tag {
   color:var(--green);
@@ -93,11 +81,13 @@ h1 span {color:var(--green)}
   flex-wrap:wrap;
 }
 .btn {
+  display:inline-block;
   padding:14px 20px;
   border-radius:9px;
   border:1px solid #31543a;
   background:var(--panel);
   color:white;
+  text-decoration:none;
 }
 .btn.green {
   background:var(--green);
@@ -123,28 +113,17 @@ h1 span {color:var(--green)}
   padding:23px;
 }
 .card h3 {margin-top:0}
-.card p {
-  color:var(--muted);
-  line-height:1.6;
-}
-.stat {
-  text-align:center;
-}
+.card p {color:var(--muted);line-height:1.6}
+.stat {text-align:center}
 .stat small {
   color:var(--muted);
   display:block;
   margin-bottom:12px;
 }
-.stat strong {
-  font-size:21px;
-  color:var(--green);
-}
+.stat strong {font-size:21px;color:var(--green)}
 .page {display:none}
 .page.active {display:block}
-.heading {
-  text-align:center;
-  margin:15px 0 30px;
-}
+.heading {text-align:center;margin:15px 0 30px}
 .heading h2 {font-size:34px}
 .heading p {color:var(--muted)}
 .vote-list,.shop-list {
@@ -160,6 +139,11 @@ h1 span {color:var(--green)}
   color:#f4dda1;
   line-height:1.6;
   margin-bottom:20px;
+}
+.reward {
+  color:var(--green);
+  font-size:26px;
+  font-weight:bold;
 }
 table {
   width:100%;
@@ -190,9 +174,7 @@ footer {
   }
   .links.open {display:flex}
   .links button {text-align:left}
-  .stats,.grid,.vote-list,.shop-list {
-    grid-template-columns:1fr;
-  }
+  .stats,.grid,.vote-list,.shop-list {grid-template-columns:1fr}
   .hero {padding:70px 15px}
 }
 </style>
@@ -257,7 +239,7 @@ footer {
   <div class="grid">
     <div class="card">
       <h3>🗳️ Stemmen</h3>
-      <p>Steun de server en verdien leuke beloningen.</p>
+      <p>Steun de server en verdien €1.000 in-game geld per stem.</p>
     </div>
     <div class="card">
       <h3>🏆 Leaderboard</h3>
@@ -277,20 +259,22 @@ footer {
   </div>
 
   <div class="notice">
-    De echte stemlinks en automatische beloningen moeten
-    nog worden gekoppeld. De knoppen zijn voorlopig voorbeelden.
+    Stem één keer per dag op My_server en ontvang
+    <strong>€1.000 in-game geld</strong> als beloning.
+    Vul op de stemwebsite je Minecraft-naam in.
   </div>
 
   <div class="vote-list">
     <div class="card">
-      <h3>Stemwebsite 1</h3>
-      <p>Onze eerste stemwebsite.</p>
-      <button class="btn green" onclick="alert('Stemlink wordt nog ingesteld!')">Stemmen</button>
-    </div>
-    <div class="card">
-      <h3>Stemwebsite 2</h3>
-      <p>Onze tweede stemwebsite.</p>
-      <button class="btn green" onclick="alert('Stemlink wordt nog ingesteld!')">Stemmen</button>
+      <h3>🌐 FalixNodes</h3>
+      <p>Stem op onze server via FalixNodes.</p>
+      <p class="reward">€1.000 per stem</p>
+      <a class="btn green"
+        href="https://falixnodes.net/minecraft-servers/my-server"
+        target="_blank"
+        rel="noopener noreferrer">
+        🗳 Stem nu ↗
+      </a>
     </div>
   </div>
 </section>
@@ -371,7 +355,7 @@ footer {
 </footer>
 
 <script>
-const SERVER_IP = "VUL-HIER-JE-SERVER-IP-IN";
+const SERVER_IP = "joinnu.falix.pro";
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
@@ -392,13 +376,9 @@ function page(id,button) {
 }
 
 async function copyIP() {
-  if(SERVER_IP.startsWith("VUL-HIER")) {
-    alert("Het server-IP moet nog worden ingesteld.");
-    return;
-  }
   try {
     await navigator.clipboard.writeText(SERVER_IP);
-    alert("Server-IP gekopieerd!");
+    alert("Server-IP gekopieerd: " + SERVER_IP);
   } catch {
     alert("Server-IP: " + SERVER_IP);
   }
