@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07100b">
+<title>My_server | Minecraft</title>
+
+<style>
+:root {
+  --bg:#070d09;
+  --panel:#101b13;
+  --green:#39f078;
+  --text:#f1fff4;
+  --muted:#a1b5a6;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  background:#09130c;
+  border-bottom:1px solid #1d3925;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+nav {
+  max-width:1100px;
+  margin:auto;
+  padding:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.logo {
+  font-size:23px;
+  font-weight:900;
+}
+.logo span {color:var(--green)}
+.links {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+button {
+  cursor:pointer;
+  font-weight:bold;
+}
+.links button {
+  background:transparent;
+  border:0;
+  color:var(--muted);
+  padding:10px;
+}
+.links button:hover,
+.links button.active {color:var(--green)}
+.menu {display:none}
+.hero {
+  text-align:center;
+  padding:100px 20px 75px;
+  background:
+    radial-gradient(ellipse at center top,#19452a,transparent 65%);
+}
+.tag {
+  color:var(--green);
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:bold;
+}
+h1 {
+  font-size:clamp(48px,9vw,85px);
+  margin:25px 0;
+  line-height:1;
+}
+h1 span {color:var(--green)}
+.hero p {
+  color:var(--muted);
+  max-width:600px;
+  margin:0 auto;
+  line-height:1.7;
+}
+.actions {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:30px;
+  flex-wrap:wrap;
+}
+.btn {
+  padding:14px 20px;
+  border-radius:9px;
+  border:1px solid #31543a;
+  background:var(--panel);
+  color:white;
+}
+.btn.green {
+  background:var(--green);
+  color:#07100b;
+  border:0;
+}
+.btn:hover {filter:brightness(1.15)}
+.container {
+  max-width:1100px;
+  margin:auto;
+  padding:30px 20px 70px;
+}
+.stats,.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-bottom:45px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid #24402b;
+  border-radius:14px;
+  padding:23px;
+}
+.card h3 {margin-top:0}
+.card p {
+  color:var(--muted);
+  line-height:1.6;
+}
+.stat {
+  text-align:center;
+}
+.stat small {
+  color:var(--muted);
+  display:block;
+  margin-bottom:12px;
+}
+.stat strong {
+  font-size:21px;
+  color:var(--green);
+}
+.page {display:none}
+.page.active {display:block}
+.heading {
+  text-align:center;
+  margin:15px 0 30px;
+}
+.heading h2 {font-size:34px}
+.heading p {color:var(--muted)}
+.vote-list,.shop-list {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+.notice {
+  padding:15px;
+  border:1px solid #65552c;
+  background:#211d10;
+  border-radius:10px;
+  color:#f4dda1;
+  line-height:1.6;
+  margin-bottom:20px;
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  background:var(--panel);
+  border-radius:12px;
+  overflow:hidden;
+}
+td,th {
+  padding:16px;
+  text-align:left;
+  border-bottom:1px solid #25392a;
+}
+th {color:var(--green)}
+footer {
+  border-top:1px solid #24402b;
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+}
+@media(max-width:700px) {
+  nav {flex-wrap:wrap}
+  .menu {display:block}
+  .links {
+    display:none;
+    width:100%;
+    flex-direction:column;
+  }
+  .links.open {display:flex}
+  .links button {text-align:left}
+  .stats,.grid,.vote-list,.shop-list {
+    grid-template-columns:1fr;
+  }
+  .hero {padding:70px 15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <div class="logo">MY<span>_</span>SERVER</div>
+  <button class="btn menu"
+    onclick="document.querySelector('.links').classList.toggle('open')">
+    ☰ Menu
+  </button>
+  <div class="links">
+    <button class="active" onclick="page('home',this)">Home</button>
+    <button onclick="page('vote',this)">Stemmen</button>
+    <button onclick="page('leaderboard',this)">Leaderboard</button>
+    <button onclick="page('shop',this)">Webshop</button>
+    <button onclick="page('rules',this)">Regels</button>
+    <button onclick="page('status',this)">Status</button>
+  </div>
+</nav>
+</header>
+
+<main class="container">
+
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="tag">WELCOME TO MY_SERVER</div>
+    <h1>PLAY.<br><span>VOTE.</span> WIN.</h1>
+    <p>
+      Welkom bij My_server! Ontdek onze Minecraft-server,
+      speel met vrienden en word onderdeel van onze community.
+    </p>
+    <div class="actions">
+      <button class="btn green" onclick="page('vote')">🗳 Stem op ons</button>
+      <button class="btn" onclick="copyIP()">📋 Kopieer IP</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="card stat">
+      <small>SERVERSTATUS</small>
+      <strong id="homeStatus">Nog niet gekoppeld</strong>
+    </div>
+    <div class="card stat">
+      <small>MINECRAFT-VERSIE</small>
+      <strong>1.21.11</strong>
+    </div>
+    <div class="card stat">
+      <small>SOFTWARE</small>
+      <strong>Paper</strong>
+    </div>
+  </div>
+
+  <div class="heading">
+    <h2>Welkom bij <span style="color:var(--green)">My_server</span></h2>
+    <p>Speel, bouw en beleef avonturen!</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>🗳️ Stemmen</h3>
+      <p>Steun de server en verdien leuke beloningen.</p>
+    </div>
+    <div class="card">
+      <h3>🏆 Leaderboard</h3>
+      <p>Bekijk wie de meeste stemmen heeft verzameld.</p>
+    </div>
+    <div class="card">
+      <h3>🛒 Webshop</h3>
+      <p>Ontdek de producten van My_server.</p>
+    </div>
+  </div>
+</section>
+
+<section id="vote" class="page">
+  <div class="heading">
+    <h2>🗳 Stem op <span style="color:var(--green)">My_server</span></h2>
+    <p>Help onze server groeien!</p>
+  </div>
+
+  <div class="notice">
+    De echte stemlinks en automatische beloningen moeten
+    nog worden gekoppeld. De knoppen zijn voorlopig voorbeelden.
+  </div>
+
+  <div class="vote-list">
+    <div class="card">
+      <h3>Stemwebsite 1</h3>
+      <p>Onze eerste stemwebsite.</p>
+      <button class="btn green" onclick="alert('Stemlink wordt nog ingesteld!')">Stemmen</button>
+    </div>
+    <div class="card">
+      <h3>Stemwebsite 2</h3>
+      <p>Onze tweede stemwebsite.</p>
+      <button class="btn green" onclick="alert('Stemlink wordt nog ingesteld!')">Stemmen</button>
+    </div>
+  </div>
+</section>
+
+<section id="leaderboard" class="page">
+  <div class="heading">
+    <h2>🏆 Leaderboard</h2>
+    <p>De beste stemmers van My_server.</p>
+  </div>
+  <div class="notice">Voorbeeldgegevens. De echte stemmen worden later gekoppeld.</div>
+  <table>
+    <tr><th>Plaats</th><th>Speler</th><th>Stemmen</th></tr>
+    <tr><td>🥇</td><td>Nog geen speler</td><td>0</td></tr>
+    <tr><td>🥈</td><td>Nog geen speler</td><td>0</td></tr>
+    <tr><td>🥉</td><td>Nog geen speler</td><td>0</td></tr>
+  </table>
+</section>
+
+<section id="shop" class="page">
+  <div class="heading">
+    <h2>🛒 Webshop</h2>
+    <p>Ontdek onze serverproducten.</p>
+  </div>
+  <div class="notice">
+    De webshop is nog niet aangesloten op betalingen.
+  </div>
+  <div class="shop-list">
+    <div class="card">
+      <h3>⭐ VIP Rank</h3>
+      <p>Speciale mogelijkheden.</p>
+      <strong style="color:var(--green)">Binnenkort</strong>
+    </div>
+    <div class="card">
+      <h3>💎 Extra items</h3>
+      <p>Leuke extra's voor spelers.</p>
+      <strong style="color:var(--green)">Binnenkort</strong>
+    </div>
+  </div>
+</section>
+
+<section id="rules" class="page">
+  <div class="heading">
+    <h2>📜 Serverregels</h2>
+    <p>Zo houden we het gezellig.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>01. Respect</h3>
+      <p>Behandel iedereen vriendelijk.</p>
+    </div>
+    <div class="card">
+      <h3>02. Eerlijk spelen</h3>
+      <p>Geen cheats of hacks.</p>
+    </div>
+    <div class="card">
+      <h3>03. Geen spam</h3>
+      <p>Houd de chat netjes.</p>
+    </div>
+  </div>
+</section>
+
+<section id="status" class="page">
+  <div class="heading">
+    <h2>🟢 Serverstatus</h2>
+    <p>De status van My_server.</p>
+  </div>
+  <div class="card" style="text-align:center">
+    <h3 id="statusText">Server nog niet gekoppeld</h3>
+    <p>We voegen hier straks het live aantal spelers toe.</p>
+    <button class="btn green" onclick="copyIP()">Kopieer server-IP</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> My_server | Minecraft Community
+</footer>
+
+<script>
+const SERVER_IP = "VUL-HIER-JE-SERVER-IP-IN";
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+function page(id,button) {
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll(".links button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+  if(button) button.classList.add("active");
+
+  document.querySelector(".links").classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function copyIP() {
+  if(SERVER_IP.startsWith("VUL-HIER")) {
+    alert("Het server-IP moet nog worden ingesteld.");
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(SERVER_IP);
+    alert("Server-IP gekopieerd!");
+  } catch {
+    alert("Server-IP: " + SERVER_IP);
+  }
+}
+</script>
+
+</body>
+</html>
