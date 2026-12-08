@@ -339,15 +339,16 @@ footer {
 <section id="status" class="page">
   <div class="heading">
     <h2>🟢 Serverstatus</h2>
-    <p>De status van My_server.</p>
+    <p>De actuele status van My_server.</p>
   </div>
   <div class="card" style="text-align:center">
-    <h3 id="statusText">Server nog niet gekoppeld</h3>
-    <p>We voegen hier straks het live aantal spelers toe.</p>
+    <h3 id="statusText">Status wordt opgehaald...</h3>
+    <p id="playerCount">Spelers: laden...</p>
+    <p id="serverVersion">Versie: laden...</p>
     <button class="btn green" onclick="copyIP()">Kopieer server-IP</button>
+    <button class="btn" onclick="loadStatus()">Vernieuwen</button>
   </div>
 </section>
-
 </main>
 
 <footer>
