@@ -216,6 +216,45 @@ footer {
     </div>
   </div>
 
+  async function loadStatus() {
+  const status = document.getElementById("statusText");
+  const players = document.getElementById("playerCount");
+  const version = document.getElementById("serverVersion");
+  const home = document.getElementById("homeStatus");
+
+  try {
+    const response = await fetch(
+      "https://api.mcsrvstat.us/3/" + SERVER_IP
+    );
+
+    if (!response.ok) throw new Error("API fout");
+
+    const data = await response.json();
+
+    if (data.online) {
+      status.textContent = "🟢 Online";
+      players.textContent =
+        "Spelers: " + data.players.online + "/" + data.players.max;
+      version.textContent =
+        "Versie: " + (data.version || "Onbekend");
+      home.textContent = "🟢 Online";
+    } else {
+      status.textContent = "🔴 Offline";
+      players.textContent = "Spelers: 0";
+      version.textContent = "Versie: onbekend";
+      home.textContent = "🔴 Offline";
+    }
+  } catch (error) {
+    status.textContent = "Status tijdelijk niet beschikbaar";
+    players.textContent = "Spelers: onbekend";
+    version.textContent = "Versie: onbekend";
+    home.textContent = "Onbekend";
+  }
+}
+
+loadStatus();
+setInterval(loadStatus, 60000);
+
   <div class="stats">
     <div class="card stat">
       <small>SERVERSTATUS</small>
