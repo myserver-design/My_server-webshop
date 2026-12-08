@@ -660,76 +660,69 @@
 
   // Live serverstatus ophalen
   async function loadStatus() {
-    const status = document.getElementById("statusText");
-    const players = document.getElementById("playerCount");
-    const version = document.getElementById("serverVersion");
+  const status = document.getElementById("statusText");
+  const players = document.getElementById("playerCount");
+  const version = document.getElementById("serverVersion");
 
-    const home = document.getElementById("homeStatus");
-    const homePlayers = document.getElementById("homePlayers");
-    const homeVersion = document.getElementById("homeVersion");
+  const home = document.getElementById("homeStatus");
+  const homePlayers = document.getElementById("homePlayers");
+  const homeVersion = document.getElementById("homeVersion");
 
-    try {
-      const response = await fetch(
-        "https://api.mcsrvstat.us/3/" + SERVER_IP
-      );
+  const supportedVersions = "1.21.11 t/m 26.3";
 
-      if (!response.ok) {
-        throw new Error("API fout");
-      }
+  // Versies altijd tonen, ook als de server offline is
+  version.textContent = "Versie: " + supportedVersions;
+  homeVersion.textContent = supportedVersions;
 
-      const data = await response.json();
+  try {
+    const response = await fetch(
+      "https://api.mcsrvstat.us/3/" + SERVER_IP
+    );
 
-      if (data.online) {
-        const onlinePlayers = data.players?.online ?? 0;
-        const maxPlayers = data.players?.max ?? "?";
-        const serverVersion = "1.21.11 t/m 26.3";
+    if (!response.ok) throw new Error("API fout");
 
-        status.textContent = "🟢 Online";
-        status.className = "status-online";
+    const data = await response.json();
 
-        players.textContent =
-          "Spelers: " + onlinePlayers + "/" + maxPlayers;
+    if (data.online) {
+      const onlinePlayers = data.players?.online ?? 0;
+      const maxPlayers = data.players?.max ?? "?";
 
-        version.textContent =
-          "Versie: " + serverVersion;
+      status.textContent = "🟢 Online";
+      status.className = "status-online";
 
-        home.textContent = "🟢 Online";
-        home.className = "status-online";
+      players.textContent =
+        "Spelers: " + onlinePlayers + "/" + maxPlayers;
 
-        homePlayers.textContent =
-          onlinePlayers + "/" + maxPlayers + " spelers";
+      home.textContent = "🟢 Online";
+      home.className = "status-online";
 
-        homeVersion.textContent = serverVersion;
+      homePlayers.textContent =
+        onlinePlayers + "/" + maxPlayers + " spelers";
 
-      } else {
-        status.textContent = "🔴 Offline";
-        status.className = "status-offline";
+    } else {
+      status.textContent = "🔴 Offline";
+      status.className = "status-offline";
 
-        players.textContent = "Spelers: 0";
-        version.textContent = "Versie: onbekend";
+      players.textContent = "Spelers: 0";
 
-        home.textContent = "🔴 Offline";
-        home.className = "status-offline";
+      home.textContent = "🔴 Offline";
+      home.className = "status-offline";
 
-        homePlayers.textContent = "0 spelers";
-        homeVersion.textContent = "Onbekend";
-      }
-
-    } catch (error) {
-      status.textContent = "Status tijdelijk niet beschikbaar";
-      status.className = "";
-
-      players.textContent = "Spelers: onbekend";
-      version.textContent = "Versie: onbekend";
-
-      home.textContent = "Onbekend";
-      home.className = "";
-
-      homePlayers.textContent = "Onbekend";
-      homeVersion.textContent = "Onbekend";
+      homePlayers.textContent = "0 spelers";
     }
-  }
 
+  } catch (error) {
+    status.textContent = "Status tijdelijk niet beschikbaar";
+    status.className = "";
+
+    players.textContent = "Spelers: onbekend";
+
+    home.textContent = "Onbekend";
+    home.className = "";
+
+    homePlayers.textContent = "Onbekend";
+  }
+}
 
   // Meteen bij het openen ophalen
   loadStatus();
