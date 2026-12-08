@@ -4,9 +4,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Server | Minecraft</title>
+  <meta name="theme-color" content="#07110e">
+  <title>MY_SERVER | Mine • Trade • Survive</title>
 
   <style>
+    :root {
+      --mint: #55e6bd;
+      --mint-light: #9affdf;
+      --mint-dark: #20b991;
+      --background: #07110e;
+      --panel: #101c18;
+      --panel-light: #152720;
+      --border: #285d4d;
+      --text: #f3fff9;
+      --muted: #b6cfc3;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -15,56 +28,91 @@
 
     body {
       font-family: Arial, sans-serif;
-      background: #080d0a;
-      color: white;
+      background: var(--background);
+      color: var(--text);
     }
 
     header {
-      background: #101a13;
-      border-bottom: 2px solid #39ff14;
-      padding: 20px;
-      text-align: center;
+      background: #0c1713;
+      border-bottom: 2px solid var(--mint);
+      padding: 18px 20px;
     }
 
-    header h1 {
-      color: #39ff14;
-      font-size: 32px;
-      margin-bottom: 8px;
+    .header-content {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
     }
 
-    header p {
-      color: #b7c9bb;
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .logo-symbol {
+      width: 65px;
+      height: 65px;
+      filter: drop-shadow(0 0 9px #35dcae66);
+      flex-shrink: 0;
+    }
+
+    .logo-text h1 {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: white;
+    }
+
+    .logo-text h1 span {
+      color: var(--mint);
+    }
+
+    .logo-text p {
+      color: var(--mint-light);
+      font-size: 12px;
+      letter-spacing: 3px;
+      font-weight: bold;
+      margin-top: 5px;
     }
 
     nav {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
       padding: 15px;
-      background: #0d140f;
+      background: #0a1511;
+      border-bottom: 1px solid #1b382d;
     }
 
     nav button {
-      background: #18251b;
-      color: white;
-      border: 1px solid #39ff14;
-      padding: 11px 18px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 11px 17px;
       border-radius: 8px;
       cursor: pointer;
       font-size: 15px;
+      transition: 0.2s;
     }
 
     nav button:hover,
     nav button.active {
-      background: #39ff14;
-      color: black;
+      background: var(--mint);
+      color: #04110c;
+      border-color: var(--mint);
+      font-weight: bold;
     }
 
     main {
-      max-width: 1100px;
+      max-width: 1150px;
       margin: auto;
-      padding: 25px 18px;
+      padding: 28px 18px;
     }
 
     .page {
@@ -73,138 +121,246 @@
 
     .page.active {
       display: block;
+      animation: appear 0.3s ease;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .hero {
       text-align: center;
-      padding: 55px 20px;
-      background: linear-gradient(135deg, #102417, #0b110d);
-      border: 1px solid #285c32;
-      border-radius: 15px;
+      padding: 65px 20px;
+      background:
+        radial-gradient(ellipse at top, #174c3b 0%, transparent 65%),
+        linear-gradient(135deg, #10271e, #09130f);
+      border: 1px solid var(--border);
+      border-radius: 18px;
       margin-bottom: 25px;
+      box-shadow: 0 10px 40px #00000030;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--mint-light);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 9px 20px;
+      margin-bottom: 22px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      font-weight: bold;
     }
 
     .hero h2 {
-      color: #39ff14;
-      font-size: 36px;
+      color: white;
+      font-size: clamp(32px, 6vw, 55px);
+      font-weight: 900;
       margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    .hero h2 span {
+      color: var(--mint);
     }
 
     .hero p {
-      color: #c4d2c7;
+      color: var(--muted);
       margin-bottom: 20px;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
     .ip {
       display: inline-block;
-      background: #050805;
-      border: 1px solid #39ff14;
-      padding: 13px 20px;
-      border-radius: 8px;
+      background: #050b08;
+      border: 1px solid var(--mint);
+      color: var(--mint-light);
+      padding: 14px 23px;
+      border-radius: 9px;
       font-size: 19px;
       margin: 8px;
+      letter-spacing: 1px;
     }
 
     .green-button {
       display: inline-block;
-      background: #39ff14;
-      color: black;
+      background: var(--mint);
+      color: #04110c;
       border: none;
       padding: 13px 22px;
-      border-radius: 8px;
+      border-radius: 9px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      margin: 8px;
+      transition: 0.2s;
+      font-size: 15px;
+    }
+
+    .green-button:hover {
+      background: var(--mint-light);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 18px #55e6bd40;
+    }
+
+    .outline-button {
+      display: inline-block;
+      background: transparent;
+      color: white;
+      border: 1px solid var(--mint);
+      padding: 13px 22px;
+      border-radius: 9px;
       font-weight: bold;
       cursor: pointer;
       text-decoration: none;
       margin: 8px;
     }
 
-    .green-button:hover {
-      background: #24d900;
+    .outline-button:hover {
+      background: #55e6bd18;
     }
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 15px;
       margin-bottom: 25px;
     }
 
     .card {
-      background: #111b14;
-      border: 1px solid #285c32;
-      border-radius: 12px;
-      padding: 22px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 23px;
       margin-bottom: 18px;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--mint);
     }
 
     .card h3 {
-      color: #39ff14;
+      color: var(--mint);
       margin-bottom: 12px;
+      font-size: 19px;
     }
 
     .card p {
-      color: #c4d2c7;
-      line-height: 1.6;
+      color: var(--muted);
+      line-height: 1.7;
     }
 
     h2.section-title {
-      color: #39ff14;
-      margin-bottom: 20px;
-      font-size: 28px;
+      color: var(--mint);
+      margin-bottom: 22px;
+      font-size: 29px;
     }
 
     .status-online {
-      color: #39ff14;
+      color: var(--mint) !important;
       font-weight: bold;
     }
 
     .status-offline {
-      color: #ff5555;
+      color: #ff6868 !important;
       font-weight: bold;
     }
 
     .vote-reward {
-      color: #39ff14;
-      font-size: 25px;
+      color: var(--mint);
+      font-size: 26px;
       font-weight: bold;
-      margin: 15px 0;
+      margin: 18px 0;
     }
 
     .placeholder {
-      color: #9eada1;
+      color: #9eada5;
       font-style: italic;
+    }
+
+    .section-heading {
+      text-align: center;
+      color: white;
+      font-size: 27px;
+      margin: 35px 0 8px;
+    }
+
+    .section-heading span {
+      color: var(--mint);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
     }
 
     footer {
       text-align: center;
-      padding: 25px;
+      padding: 28px 15px;
       margin-top: 30px;
-      background: #101a13;
-      border-top: 1px solid #285c32;
-      color: #9eada1;
+      background: #0c1713;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer span {
+      color: var(--mint);
+      font-weight: bold;
     }
 
     a {
-      color: #39ff14;
+      color: var(--mint);
     }
 
     @media (max-width: 600px) {
-      header h1 {
-        font-size: 26px;
+      header {
+        padding: 15px 10px;
       }
 
-      .hero h2 {
-        font-size: 28px;
+      .logo-symbol {
+        width: 50px;
+        height: 50px;
+      }
+
+      .logo-text h1 {
+        font-size: 27px;
+      }
+
+      .logo-text p {
+        font-size: 9px;
+        letter-spacing: 2px;
+      }
+
+      nav {
+        gap: 6px;
+        padding: 12px 7px;
       }
 
       nav button {
-        padding: 10px 12px;
-        font-size: 14px;
+        padding: 10px 11px;
+        font-size: 13px;
+      }
+
+      .hero {
+        padding: 43px 13px;
       }
 
       .ip {
         font-size: 16px;
+      }
+
+      main {
+        padding: 20px 12px;
       }
     }
   </style>
@@ -213,17 +369,52 @@
 <body>
 
 <header>
-  <h1>🌿 MY SERVER</h1>
-  <p>Jouw Minecraft avontuur begint hier!</p>
+  <div class="header-content">
+    <div class="logo">
+
+      <!-- Nieuw Minecraft-logo -->
+      <svg class="logo-symbol" viewBox="0 0 100 100"
+           xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 3 L91 24 L86 73 L50 97 L14 73 L9 24 Z"
+              fill="#10271e" stroke="#55e6bd" stroke-width="4"/>
+        <path d="M50 10 L82 28 L78 68 L50 87 L22 68 L18 28 Z"
+              fill="#1c4938" stroke="#9affdf" stroke-width="2"/>
+        <path d="M24 28 L50 15 L76 28 L50 42 Z"
+              fill="#55e6bd"/>
+        <path d="M24 28 L50 42 L50 80 L24 64 Z"
+              fill="#245b46"/>
+        <path d="M76 28 L50 42 L50 80 L76 64 Z"
+              fill="#143a2c"/>
+        <rect x="34" y="46" width="9" height="10" fill="#9affdf"/>
+        <rect x="57" y="46" width="9" height="10" fill="#9affdf"/>
+        <rect x="43" y="62" width="14" height="11" fill="#9affdf"/>
+        <path d="M13 18 L28 10 L34 15 L19 24 Z"
+              fill="#55e6bd"/>
+        <path d="M87 18 L72 10 L66 15 L81 24 Z"
+              fill="#55e6bd"/>
+      </svg>
+
+      <div class="logo-text">
+        <h1>MY_<span>SERVER</span></h1>
+        <p>MINE • TRADE • SURVIVE</p>
+      </div>
+    </div>
+  </div>
 </header>
 
 <nav>
-  <button class="active" onclick="showPage('home', this)">Home</button>
-  <button onclick="showPage('vote', this)">Stemmen</button>
-  <button onclick="showPage('leaderboard', this)">Leaderboard</button>
-  <button onclick="showPage('shop', this)">Webshop</button>
-  <button onclick="showPage('rules', this)">Regels</button>
-  <button onclick="showPage('status', this)">Serverstatus</button>
+  <button class="active" data-page="home"
+    onclick="showPage('home', this)">⌂ Home</button>
+  <button data-page="vote"
+    onclick="showPage('vote', this)">🗳 Stemmen</button>
+  <button data-page="leaderboard"
+    onclick="showPage('leaderboard', this)">🏆 Leaderboard</button>
+  <button data-page="shop"
+    onclick="showPage('shop', this)">🛒 Webshop</button>
+  <button data-page="rules"
+    onclick="showPage('rules', this)">🛡 Regels</button>
+  <button data-page="status"
+    onclick="showPage('status', this)">📊 Status</button>
 </nav>
 
 <main>
@@ -232,17 +423,24 @@
   <section id="home" class="page active">
 
     <div class="hero">
-      <h2>Welkom op My Server!</h2>
+      <div class="eyebrow">◆ WELCOME TO MY_SERVER ◆</div>
+
+      <h2>MINE. TRADE. <span>SURVIVE.</span></h2>
+
       <p>
-        Kom spelen, bouw je eigen wereld, verdien geld
-        en beleef avonturen met andere spelers!
+        Welkom bij My_server! Ontdek onze Minecraft-server,
+        speel met vrienden en word onderdeel van onze community.
       </p>
 
       <div class="ip" id="serverIP">joinnu.falix.pro</div>
       <br>
 
-      <button class="green-button" onclick="copyIP()">
-        📋 Kopieer server-IP
+      <button class="green-button" onclick="showPage('vote')">
+        🗳 Stem op ons
+      </button>
+
+      <button class="outline-button" onclick="copyIP()">
+        📋 Kopieer IP
       </button>
 
       <p id="copyMessage"></p>
@@ -250,7 +448,7 @@
 
     <div class="stats">
       <div class="card">
-        <h3>🟢 Serverstatus</h3>
+        <h3>📡 Serverstatus</h3>
         <p id="homeStatus">Laden...</p>
       </div>
 
@@ -265,15 +463,24 @@
       </div>
     </div>
 
-    <div class="card">
-      <h3>⭐ Stem op onze server!</h3>
-      <p>
-        Stem op My Server en ontvang €1.000 in-game geld
-        als beloning!
-      </p>
-      <button class="green-button" onclick="showPage('vote')">
-        Stem nu
-      </button>
+    <h2 class="section-heading">Welkom bij <span>My_server</span></h2>
+    <p class="section-subtitle">Speel, bouw en beleef avonturen!</p>
+
+    <div class="features">
+      <div class="card">
+        <h3>🏆 Stemmen</h3>
+        <p>Steun de server en verdien €1.000 in-game geld per stem.</p>
+      </div>
+
+      <div class="card">
+        <h3>👑 Leaderboard</h3>
+        <p>Bekijk wie de meeste stemmen heeft verzameld.</p>
+      </div>
+
+      <div class="card">
+        <h3>🛒 Webshop</h3>
+        <p>Ontdek de producten van My_server.</p>
+      </div>
     </div>
 
   </section>
@@ -385,7 +592,7 @@
     <h2 class="section-title">📡 Serverstatus</h2>
 
     <div class="card">
-      <h3>My Server</h3>
+      <h3>My_server</h3>
       <p id="statusText">Status wordt geladen...</p>
       <br>
       <p id="playerCount">Spelers: laden...</p>
@@ -403,13 +610,12 @@
 </main>
 
 <footer>
-  <p>© 2026 My Server | Alle rechten voorbehouden</p>
+  <p>© 2026 <span>MY_SERVER</span> | Alle rechten voorbehouden</p>
+  <p>MINE • TRADE • SURVIVE</p>
 </footer>
 
 
-<!-- JAVASCRIPT: ALLE FUNCTIES STAAN HIERONDER -->
 <script>
-
   // Servergegevens
   const SERVER_IP = "joinnu.falix.pro";
 
@@ -426,8 +632,13 @@
       btn.classList.remove("active");
     });
 
-    if (button) {
-      button.classList.add("active");
+    // Ook het juiste menu-item activeren wanneer
+    // een pagina via een knop op de homepage wordt geopend.
+    const activeButton = button ||
+      document.querySelector('nav button[data-page="' + pageId + '"]');
+
+    if (activeButton) {
+      activeButton.classList.add("active");
     }
   }
 
@@ -436,8 +647,10 @@
   async function copyIP() {
     try {
       await navigator.clipboard.writeText(SERVER_IP);
+
       document.getElementById("copyMessage").textContent =
         "✅ Server-IP gekopieerd!";
+
     } catch (error) {
       document.getElementById("copyMessage").textContent =
         "Kopiëren lukt niet. IP: " + SERVER_IP;
@@ -523,7 +736,6 @@
 
   // Daarna elke 60 seconden vernieuwen
   setInterval(loadStatus, 60000);
-
 </script>
 
 </body>
